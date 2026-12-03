@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <!-- POM format version -->
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- Project coordinates: groupId, artifactId, and version -->
+    <groupId>edu.bu.met622</groupId>
+    <artifactId>metcs622-hw6</artifactId>
+    <version>1.0</version>
+    <packaging>jar</packaging>
+
+    <name>CS622 Homework 6</name>
+    <description>Homework 2 rebuilt using Maven.</description>
+
+    <!-- Constants used in this file -->
+    <properties>
+        <!-- Read/write source files as UTF-8 on any operating system -->
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <!-- Java version -->
+        <maven.compiler.release>26</maven.compiler.release>
+        <!-- File name of the class containing main() -->
+        <main.class>met622.homework2.APICall</main.class>
+    </properties>
+
+    <build>
+        <!-- jar name: target/metcs622-hw6.jar -->
+        <finalName>metcs622-hw6</finalName>
+
+        <plugins>
+
+            <!-- copy: copies .java source files into target/copied-src -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-resources-plugin</artifactId>
+                <version>3.3.1</version>
+                <executions>
+                    <execution>
+                        <id>copy-source-files</id>
+                        <!-- process-sources, and runs before compile -->
+                        <phase>process-sources</phase>
+                        <goals>
+                            <goal>copy-resources</goal>
+                        </goals>
+                        <configuration>
+                            <outputDirectory>${project.build.directory}/copied-src</outputDirectory>
+                            <resources>
+                                <resource>
+                                    <directory>${project.build.sourceDirectory}</directory>
+                                    <includes>
+                                        <include>**/*.java</include>
+                                    </includes>
+                                </resource>
+                            </resources>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- compile: compiles src/main/java into target/classes -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+                <!-- Java version taken from <properties> -->
+            </plugin>
+
+            <!-- jar: packages target/classes into an executable jar -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>3.4.2</version>
+                <configuration>
+                    <archive>
+                        <manifest>
+                            <!-- mainClass points to which main() to run -->
+                            <mainClass>${main.class}</mainClass>
+                        </manifest>
+                    </archive>
+                </configuration>
+            </plugin>
+
+        </plugins>
+    </build>
+</project>

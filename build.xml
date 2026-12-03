@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<project name="metcs622-hw6" default="jar" basedir=".">
+
+    <!-- Loads constants from build.properties -->
+    <property file="build.properties"/>
+
+    <!-- clean: deletes any output from previous builds, fresh start -->
+    <target name="clean" description="Delete the build and dist folders">
+        <delete dir="${build.dir}"/>
+        <delete dir="${dist.dir}"/>
+    </target>
+
+    <!-- copy: copies the .java source files into build/src -->
+    <target name="copy" depends="clean" description="Copy the source files into the build folder">
+        <mkdir dir="${build.src.dir}"/>
+        <copy todir="${build.src.dir}">
+            <!-- ** is any folder depth -->
+            <fileset dir="${src.dir}" includes="**/*.java"/>
+        </copy>
+    </target>
+
+    <!-- compile: compiles copies into .class files -->
+    <target name="compile" depends="copy" description="Compile the copied source files">
+        <mkdir dir="${classes.dir}"/>
+        <javac srcdir="${build.src.dir}"
+               destdir="${classes.dir}"
+               release="${java.release}"
+               encoding="UTF-8"
+               includeantruntime="false"/>
+    </target>
+
+    <!-- jar: packages the compiled classes into executable .jar -->
+    <target name="jar" depends="compile" description="Build the executable jar">
+        <mkdir dir="${dist.dir}"/>
+        <jar destfile="${dist.dir}/${jar.name}" basedir="${classes.dir}">
+            <!-- Main-Class points to what main() to run -->
+            <manifest>
+                <attribute name="Main-Class" value="${main.class}"/>
+            </manifest>
+        </jar>
+        <echo message="Executable jar created: ${dist.dir}/${jar.name}"/>
+    </target>
+
+    <!-- run: builds the jar and executes -->
+    <target name="run" depends="jar" description="Build the jar and run it">
+        <java jar="${dist.dir}/${jar.name}" fork="true" dir="${basedir}"/>
+    </target>
+
+</project>

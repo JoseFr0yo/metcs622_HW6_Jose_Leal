@@ -1,0 +1,15 @@
+### Build output ###
+build/
+dist/
+target/
+
+### File created at runtime ###
+data.json
+
+### IntelliJ IDEA ###
+.idea/
+*.iml
+out/
+
+.DS_Store
+Thumbs.db
